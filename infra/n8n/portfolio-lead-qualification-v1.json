@@ -1,0 +1,100 @@
+{
+  "name": "Portfolio — Lead Qualification v1",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "path": "portfolio-lead-qualification-v1",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e2f7b189-10b2-4cd8-b0a5-3a059b5d3c80",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [ 200, 300 ],
+      "webhookId": "portfolio-lead-qualification-v1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Portfolio Labs Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const startedAt = Date.now();\nconst input = $input.first().json.body || {};\n\nfunction normalize(text) { \n  return text ? text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase() : ''; \n}\n\nconst rawMessage = input.message || '';\nlet inputTextStr = JSON.stringify({ company: input.company, budget: input.budget, urgency: input.urgency, message: rawMessage });\nif (inputTextStr.length > 2500) {\n    inputTextStr = inputTextStr.substring(0, 2497) + '...';\n} else if (inputTextStr.length < 1) {\n    inputTextStr = '{}';\n}\n\nconst text = normalize(rawMessage);\nconst automation = /automa|integr|crm|workflow|processo|api|webhook/.test(text);\nconst ai = /inteligencia|\\bia\\b|\\bai\\b|classific|agente/.test(text);\nconst web = /site|web|landing|interface|aplicativo|plataforma/.test(text);\nconst fitFlag = automation || ai || web;\n\nconst budgetPoints = { 'under-2k': 3, '2k-5k': 10, '5k-15k': 18, 'over-15k': 23, undefined: 0, '': 0 };\nconst msgLen = rawMessage.length;\nconst budgetPts = budgetPoints[input.budget] || 0;\n\nlet calculatedScore = 25 + (fitFlag ? 30 : 0) + (msgLen > 100 ? 10 : 0) + (input.company ? 5 : 0) + budgetPts + (input.urgency === 'high' ? 5 : 0);\nlet score = Math.max(0, Math.min(100, Math.floor(calculatedScore)));\n\nconst intent = automation ? 'Automação e integração de processos' : ai ? 'Aplicação de inteligência artificial' : web ? 'Desenvolvimento de produto web' : 'Exploração de uma necessidade';\nconst category = intent;\n\nlet dbUrgency = 'unknown';\nlet outUrgency = 'A confirmar';\nif (input.urgency === 'high' || /urgente|imediat|esta semana/.test(text)) {\n    dbUrgency = 'high';\n    outUrgency = 'Alta';\n} else if (input.urgency === 'medium') {\n    dbUrgency = 'medium';\n    outUrgency = 'Média';\n} else if (input.urgency === 'low') {\n    dbUrgency = 'low';\n    outUrgency = 'Baixa';\n}\n\nlet classification = 'unknown';\nlet fitLabel = 'A avaliar';\nif (score >= 75) {\n    classification = 'high_intent';\n    fitLabel = 'Alta compatibilidade';\n} else if (fitFlag) {\n    classification = 'medium_intent';\n    fitLabel = 'Compatível, requer contexto';\n} else {\n    classification = 'low_intent';\n    fitLabel = 'A avaliar';\n}\n\nconst summary = `${input.company ? `A empresa ${input.company}` : 'O contato'} descreve uma necessidade de ${intent.toLowerCase()}. ${input.budget && input.budget !== 'undefined' ? 'Há uma faixa de investimento indicada.' : 'O investimento ainda precisa ser definido.'} Prazo: ${outUrgency.toLowerCase()}.`;\n\nconst recommended_action = score >= 75 ? 'Agendar uma conversa técnica para mapear ferramentas, escopo e critérios de sucesso.' : fitFlag ? 'Solicitar detalhes sobre o processo atual, as ferramentas utilizadas e o resultado esperado.' : 'Entender o problema e confirmar se uma solução digital faz sentido antes de propor um projeto.';\n\nconst latency_ms = Math.max(0, Date.now() - startedAt);\n\nreturn {\n  input_text: inputTextStr,\n  score: score,\n  classification: classification,\n  urgency: dbUrgency,\n  category: category,\n  summary: summary,\n  recommended_action: recommended_action,\n  latency_ms: latency_ms,\n  \n  out_intent: intent,\n  out_urgency: outUrgency,\n  out_fit: fitLabel,\n  out_summary: summary,\n  out_recommendedAction: recommended_action,\n  out_score: score,\n  request_id: input.request_id || ''\n};"
+      },
+      "id": "c71a39f0-bc32-4d7a-8f92-91136b81d7f1",
+      "name": "Lead Scoring",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [ 400, 300 ]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "schema": "public",
+        "table": "lead_analyses",
+        "columns": "input_text,score,classification,urgency,category,summary,recommended_action,latency_ms",
+        "options": {}
+      },
+      "id": "28169123-5e92-482a-a92c-68153c39d73c",
+      "name": "Supabase Insert",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [ 600, 300 ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"score\": {{$node[\"Lead Scoring\"].json.out_score}},\n  \"intent\": \"{{$node[\"Lead Scoring\"].json.out_intent}}\",\n  \"urgency\": \"{{$node[\"Lead Scoring\"].json.out_urgency}}\",\n  \"fit\": \"{{$node[\"Lead Scoring\"].json.out_fit}}\",\n  \"summary\": \"{{$node[\"Lead Scoring\"].json.out_summary}}\",\n  \"recommendedAction\": \"{{$node[\"Lead Scoring\"].json.out_recommendedAction}}\",\n  \"request_id\": \"{{$node[\"Lead Scoring\"].json.request_id}}\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "4280f339-bcde-42e1-a083-d34e9e049184",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [ 800, 300 ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Lead Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Scoring": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Insert": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

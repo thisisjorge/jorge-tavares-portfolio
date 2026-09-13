@@ -1,0 +1,102 @@
+{
+  "name": "Portfolio — Automation Visualizer v1",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-automation-visualizer-v1",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e0b9b3e1-1234-4a4a-1234-123456789abc",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "webhookId": "portfolio-automation-visualizer-v1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const startedAt = Date.now();\nconst body = $input.item.json.body || {};\nconst simulateError = body.simulateError || false;\nconst requestId = body.request_id || null;\n\nconst steps = ['Webhook', 'Validate', 'Transform', 'AI', 'Database', 'Response'];\nconst completedSteps = simulateError ? steps.slice(0, 3) : steps;\nconst failedStep = simulateError ? 'AI' : null;\nconst status = simulateError ? 'error' : 'success';\n\nconst output = {\n  received: true,\n  validated: true,\n  transformed: true,\n  classification: simulateError ? null : 'solicitacao_de_integracao',\n  persisted: false,\n  message: simulateError \n    ? 'Falha simulada na etapa AI. As etapas seguintes não foram executadas. Desative a simulação de falha para tentar novamente.' \n    : 'Fluxo simulado concluído. Nenhum serviço externo foi chamado e nenhum dado foi persistido.'\n};\n\nconst finalResponse = {\n  executionId: $execution.id || require('crypto').randomUUID(),\n  mode: 'live',\n  status: status,\n  completedSteps: completedSteps,\n  failedStep: failedStep,\n  output: output\n};\n\nconst duration_ms = Date.now() - startedAt + 5;\n\nreturn {\n  json: {\n    workflow_name: 'Portfolio — Automation Visualizer v1',\n    workflow_version: 'v1',\n    external_run_id: requestId,\n    status: 'success',\n    duration_ms: duration_ms,\n    metadata: {\n      input: { simulateError: simulateError },\n      result: finalResponse\n    },\n    finalResponse: finalResponse\n  }\n};\n"
+      },
+      "id": "c1f8d4e2-1234-4a4a-1234-123456789def",
+      "name": "Automation Builder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "schema": "public",
+        "table": "automation_runs",
+        "columns": "workflow_name,workflow_version,external_run_id,status,duration_ms,metadata",
+        "options": {}
+      },
+      "id": "11d5f8a0-1234-4a4a-1234-123456789abc",
+      "name": "Supabase Insert",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($node['Automation Builder'].json.finalResponse) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "e9b5a2b1-1234-4a4a-1234-123456789def",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [860, 300]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Automation Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Automation Builder": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Insert": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f0b9b3e1-1234-4a4a-1234-123456789abc",
+  "id": "a0b9b3e1-1234-4a4a-1234-123456789abc",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

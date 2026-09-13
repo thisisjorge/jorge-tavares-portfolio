@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'Jorge Tavares',
   url: 'https://jorgetavares.dev',
   description: 'Sistemas digitais que conectam web, automação e inteligência artificial. Projetos autorais e experimentos interativos de Jorge Tavares.',
-  contact: { email: 'ejorgeotavares@gmail.com', github: '', linkedin: '' },
+  contact: { email: 'ejorgeotavares@gmail.com', github: 'https://github.com/thisisjorge', linkedin: 'https://www.linkedin.com/in/jorgevolitavares/' },
 }
 
 export const navigation = [
@@ -14,16 +14,17 @@ export const navigation = [
 ]
 
 export const labs = [
-  { slug: 'lead-qualification', number: '01', name: 'Qualificação de leads', category: 'IA + AUTOMAÇÃO', description: 'De uma mensagem aberta a uma oportunidade estruturada. Experimente um fluxo de qualificação comercial.', short: 'O contexto certo, antes da primeira conversa.', steps: ['Entrada', 'Validação', 'Análise', 'Qualificação', 'Saída'], tech: ['Next.js', 'API REST', 'Structured outputs'] },
-  { slug: 'support-triage', number: '02', name: 'Triagem de suporte', category: 'IA + OPERAÇÕES', description: 'Classifique solicitações, identifique prioridades e encaminhe cada ticket para a equipe certa.', short: 'Cada solicitação no lugar certo.', steps: ['Ticket', 'Classificação', 'Prioridade', 'Encaminhamento'], tech: ['TypeScript', 'Classificação', 'API REST'] },
-  { slug: 'automation-visualizer', number: '03', name: 'Automação em movimento', category: 'WORKFLOWS + DADOS', description: 'Acompanhe uma execução de ponta a ponta. Inspecione etapas, simule uma falha e veja a resposta estruturada.', short: 'Da entrada à resposta. Sem caixas-pretas.', steps: ['Webhook', 'Validate', 'Transform', 'AI', 'Database', 'Response'], tech: ['Webhooks', 'Workflow design', 'JSON'] },
+  { slug: 'lead-qualification', number: '01', name: 'Qualificação de leads', category: 'IA + AUTOMAÇÃO', description: 'De uma mensagem aberta a uma oportunidade estruturada. Experimente um fluxo de qualificação comercial.', short: 'O contexto certo, antes da primeira conversa.', steps: ['Entrada', 'Validação', 'Análise', 'Qualificação', 'Saída'], tech: ['Next.js', 'API REST', 'Structured outputs'], status: 'LIVE · n8n' },
+  { slug: 'support-triage', number: '02', name: 'Triagem de suporte', category: 'IA + OPERAÇÕES', description: 'Classifique solicitações, identifique prioridades e encaminhe cada ticket para a equipe certa.', short: 'Cada solicitação no lugar certo.', steps: ['Ticket', 'Classificação', 'Prioridade', 'Encaminhamento'], tech: ['TypeScript', 'Classificação', 'API REST'], status: 'LIVE · n8n' },
+  { slug: 'automation-visualizer', number: '03', name: 'Automação em movimento', category: 'WORKFLOWS + DADOS', description: 'Acompanhe uma execução de ponta a ponta. Inspecione etapas, simule uma falha e veja a resposta estruturada.', short: 'Da entrada à resposta. Sem caixas-pretas.', steps: ['Webhook', 'Validate', 'Transform', 'AI', 'Database', 'Response'], tech: ['Webhooks', 'Workflow design', 'JSON'], status: 'DEMO / MOCK' },
 ] as const
 
 export type LabSlug = (typeof labs)[number]['slug']
 
 export const projects = [
-  { number: '01', title: 'Da mensagem à oportunidade.', description: 'Um fluxo que transforma pedidos abertos em leads estruturados, com contexto para a próxima ação.', category: 'QUALIFICAÇÃO INTELIGENTE', slug: 'lead-qualification', tech: ['Next.js', 'TypeScript', 'API REST'], status: 'Protótipo funcional' },
-  { number: '02', title: 'O caminho entre os sistemas.', description: 'Uma visão transparente de como dados são recebidos, transformados e encaminhados por uma automação.', category: 'ORQUESTRAÇÃO DE WORKFLOWS', slug: 'automation-visualizer', tech: ['Webhooks', 'JSON', 'Automação'], status: 'Protótipo funcional' },
+  { number: '01', title: 'Da mensagem à oportunidade.', description: 'Um fluxo que transforma pedidos abertos em leads estruturados, com contexto para a próxima ação.', category: 'QUALIFICAÇÃO INTELIGENTE', slug: 'lead-qualification', tech: ['Next.js', 'TypeScript', 'API REST'], status: 'LIVE · n8n' },
+  { number: '02', title: 'O caminho entre os sistemas.', description: 'Uma visão transparente de como dados são recebidos, transformados e encaminhados por uma automação.', category: 'ORQUESTRAÇÃO DE WORKFLOWS', slug: 'automation-visualizer', tech: ['Webhooks', 'JSON', 'Automação'], status: 'LIVE · n8n' },
+  { number: '03', title: 'Clínica Lapidar', description: 'Website institucional publicado para clínica de estética, com experiência responsiva, domínio próprio, integração com WhatsApp e Google Maps.', category: 'PROJETO REAL', slug: 'clinica-lapidar', tech: ['Next.js', 'React', 'TailwindCSS'], status: 'PUBLICADO', link: 'https://clinicalapidarestetica.com.br/' },
 ]
 
 export const capabilities = [
@@ -35,17 +36,28 @@ export const capabilities = [
 
 export const infrastructure = [
   { layer: 'WEB', host: 'jorgetavares.dev', provider: 'Next.js / Vercel', status: 'FRONTEND ATIVO', connected: true },
-  { layer: 'AUTOMAÇÃO', host: 'n8n.jorgetavares.dev', provider: 'Workflows / APIs', status: 'CONEXÃO PLANEJADA', connected: false },
-  { layer: 'DADOS', host: 'Supabase', provider: 'PostgreSQL', status: 'CONEXÃO PLANEJADA', connected: false },
+  { layer: 'AUTOMAÇÃO', host: 'n8n.jorgetavares.dev', provider: 'Workflows / APIs', status: 'CONEXÃO ATIVA', connected: true },
+  { layer: 'DADOS', host: 'Supabase', provider: 'PostgreSQL', status: 'CONEXÃO ATIVA', connected: true },
 ]
 
 export const courses = [
-  { group: 'FIAP', courses: [
-    { title: 'Prompt Engineering', hours: 80, status: 'completed', subtitle: undefined },
-    { title: 'Marketing em Plataformas de Social Media', hours: 60, status: 'completed', subtitle: undefined },
-    { title: 'Trilha em andamento', hours: 280, status: 'planned', subtitle: 'Agentic AI · Chatbots · Business Intelligence · User Experience · Customer Experience Management · Leadership Communication' }
+  { group: 'FORMAÇÃO ACADÊMICA', courses: [
+    { title: 'Análise e Desenvolvimento de Sistemas', subtitle: 'Universidade Tiradentes — Unit (Conclusão: 2026.2)' }
   ]},
-  { group: 'GitHub / DataCamp', courses: [
-    { title: 'GitHub Foundations', hours: 9, status: 'completed', subtitle: 'DataCamp, em colaboração com GitHub' }
+  { group: 'FIAP — Nano Courses 2026', courses: [
+    { title: 'Marketing em Plataformas de Social Media', subtitle: '60h' },
+    { title: 'Prompt Engineering', subtitle: '80h' },
+    { title: 'Agentes Autônomos / Agentic AI', subtitle: '40h' },
+    { title: 'Customer Experience Management (CX)', subtitle: '40h' },
+    { title: 'Leadership Communication', subtitle: '40h' },
+    { title: 'Chatbots', subtitle: '60h' },
+    { title: 'Business Intelligence (BI)', subtitle: '40h' },
+    { title: 'User Experience (UX)', subtitle: '60h' }
+  ]},
+  { group: 'FORMAÇÃO COMPLEMENTAR', courses: [
+    { title: 'GitHub Foundations', subtitle: 'DataCamp, em colaboração com GitHub (9h)' },
+    { title: 'Aprenda IA com Google Cloud', subtitle: 'Capacita+ / Guinness World Records' },
+    { title: 'Serviços Administrativos', subtitle: 'SENAC (1200h)' },
+    { title: 'Auxiliar Administrativo', subtitle: 'Brastec (40h)' }
   ]}
 ]

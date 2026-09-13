@@ -1,10 +1,10 @@
 import 'server-only'
-import type { LeadRequest, LeadResponse, SupportResponse, WorkflowResponse } from './contracts'
+import type { LeadRequest, LeadResponse, SupportRequest, SupportResponse, WorkflowRequest, WorkflowResponse } from './contracts'
 
 export interface LabService {
   qualifyLead(input: LeadRequest, signal: AbortSignal): Promise<LeadResponse>
-  triageSupport(input: { message: string }, signal: AbortSignal): Promise<SupportResponse>
-  executeWorkflow(input: { simulateError: boolean }, signal: AbortSignal): Promise<WorkflowResponse>
+  triageSupport(input: SupportRequest, signal: AbortSignal): Promise<SupportResponse>
+  executeWorkflow(input: WorkflowRequest, signal: AbortSignal): Promise<WorkflowResponse>
 }
 
 function normalize(text: string) { return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() }
@@ -36,9 +36,154 @@ const mockService: LabService = {
   async executeWorkflow(input, signal) {
     signal.throwIfAborted()
     const steps = ['Webhook', 'Validate', 'Transform', 'AI', 'Database', 'Response']
-    return { executionId: crypto.randomUUID(), mode: 'mock', status: input.simulateError ? 'error' : 'success', completedSteps: input.simulateError ? steps.slice(0, 3) : steps, failedStep: input.simulateError ? 'AI' : null, output: { received: true, validated: true, transformed: true, classification: input.simulateError ? null : 'solicitacao_de_integracao', persisted: false, message: input.simulateError ? 'Falha simulada na etapa AI. As etapas seguintes não foram executadas. Desative a simulação de falha para tentar novamente.' : 'Fluxo simulado concluído. Nenhum serviço externo foi chamado e nenhum dado foi persistido.' } }
+    return { executionId: crypto.randomUUID(), mode: 'mock', status: input.simulateError ? 'error' : 'success', completedSteps: input.simulateError ? steps.slice(0, 3) : steps, failedStep: input.simulateError ? 'AI' : null, output: { received: true, validated: true, transformed: true, classification: input.simulateError ? null : 'solicitacao_de_integracao', persisted: false, message: input.simulateError ? 'Falha simulada na etapa AI. As etapas seguintes não foram executadas. Desative a simulação de falha para tentar novamente.' : 'Fluxo simulado concluído. Nenhum serviço externo foi chamado e nenhum dado foi persistido.' }, steps: steps.map((s, i) => ({ id: `s${i}`, type: 'default', title: s, description: 'Mock step' })) }
   },
 }
 
+const liveService: LabService = {
+  ...mockService,
+  async qualifyLead(input, signal) {
+    const rawWebhookUrl = process.env.N8N_LEAD_QUALIFICATION_WEBHOOK_URL || 'https://n8n.jorgetavares.dev/webhook/portfolio-lead-qualification-v2'
+    const secret = process.env.N8N_LAB_SECRET
+
+    if (!rawWebhookUrl || !secret) {
+      throw new Error('A integração LIVE não está configurada no servidor (N8N env vars ausentes).')
+    }
+
+    const webhookUrl = rawWebhookUrl.trim()
+    
+    let parsedUrl: URL
+    try {
+      parsedUrl = new URL(webhookUrl)
+    } catch (e) {
+      throw new Error('A URL de webhook configurada é inválida.')
+    }
+
+    try {
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-lab-secret': secret,
+        },
+        body: JSON.stringify({
+          ...input,
+          request_id: crypto.randomUUID(),
+          timestamp: new Date().toISOString()
+        }),
+        signal
+      })
+
+      if (!response.ok) {
+        throw new Error(`O webhook n8n retornou erro: ${response.status}`)
+      }
+
+      return response.json()
+    } catch (error) {
+      console.error('[Diagnóstico Seguro] Falha no n8n:', {
+        webhookOrigin: parsedUrl.origin,
+        webhookPathname: parsedUrl.pathname,
+        webhookLength: webhookUrl.length,
+        status: error instanceof Error ? error.message : String(error)
+      })
+      throw error
+    }
+  },
+  async triageSupport(input, signal) {
+    const rawWebhookUrl = process.env.N8N_SUPPORT_TRIAGE_WEBHOOK_URL || 'https://n8n.jorgetavares.dev/webhook/portfolio-support-triage-v2'
+    const secret = process.env.N8N_LAB_SECRET
+
+    if (!rawWebhookUrl || !secret) {
+      throw new Error('A integração LIVE não está configurada no servidor (N8N env vars ausentes).')
+    }
+
+    const webhookUrl = rawWebhookUrl.trim()
+    
+    let parsedUrl: URL
+    try {
+      parsedUrl = new URL(webhookUrl)
+    } catch (e) {
+      throw new Error('A URL de webhook configurada é inválida.')
+    }
+
+    try {
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-lab-secret': secret,
+        },
+        body: JSON.stringify({
+          ...input,
+          request_id: crypto.randomUUID(),
+          timestamp: new Date().toISOString()
+        }),
+        signal
+      })
+
+      if (!response.ok) {
+        throw new Error(`O webhook n8n retornou erro: ${response.status}`)
+      }
+
+      return response.json()
+    } catch (error) {
+      console.error('[Diagnóstico Seguro] Falha no n8n:', {
+        webhookOrigin: parsedUrl.origin,
+        webhookPathname: parsedUrl.pathname,
+        webhookLength: webhookUrl.length,
+        status: error instanceof Error ? error.message : String(error)
+      })
+      throw error
+    }
+  },
+  async executeWorkflow(input, signal) {
+    const rawWebhookUrl = process.env.N8N_AUTOMATION_VISUALIZER_WEBHOOK_URL || 'https://n8n.jorgetavares.dev/webhook/portfolio-automation-visualizer-v2'
+    const secret = process.env.N8N_LAB_SECRET
+
+    if (!rawWebhookUrl || !secret) {
+      throw new Error('A integração LIVE não está configurada no servidor (N8N env vars ausentes).')
+    }
+
+    const webhookUrl = rawWebhookUrl.trim()
+    
+    let parsedUrl: URL
+    try {
+      parsedUrl = new URL(webhookUrl)
+    } catch (e) {
+      throw new Error('A URL de webhook configurada é inválida.')
+    }
+
+    try {
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-lab-secret': secret,
+        },
+        body: JSON.stringify({
+          ...input,
+          request_id: crypto.randomUUID(),
+          timestamp: new Date().toISOString()
+        }),
+        signal
+      })
+
+      if (!response.ok) {
+        throw new Error(`O webhook n8n retornou erro: ${response.status}`)
+      }
+
+      return response.json()
+    } catch (error) {
+      console.error('[Diagnóstico Seguro] Falha no n8n:', {
+        webhookOrigin: parsedUrl.origin,
+        webhookPathname: parsedUrl.pathname,
+        webhookLength: webhookUrl.length,
+        status: error instanceof Error ? error.message : String(error)
+      })
+      throw error
+    }
+  }
+}
+
 // A futura implementação n8n deve cumprir esta interface e manter credenciais no servidor.
-export const labService: LabService = mockService
+export const labService: LabService = liveService

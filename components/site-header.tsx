@@ -16,12 +16,23 @@ export function SiteHeader() {
   const list = useRef<HTMLDivElement>(null)
   const router = useRouter()
   const pathname = usePathname()
-  const commands = [...navigation, ...Object.entries({ GitHub: siteConfig.contact.github, LinkedIn: siteConfig.contact.linkedin }).filter(([, href]) => href).map(([label, href]) => ({ label, href }))].filter(item => item.label.toLocaleLowerCase('pt').includes(query.toLocaleLowerCase('pt')))
+  const commands = [...navigation, { label: 'Baixar CV ATS', href: '/jorge-tavares-cv-ats.pdf', isDownload: true }, { label: 'Baixar CV visual', href: '/jorge-tavares-cv-visual.pdf', isDownload: true }, ...Object.entries({ GitHub: siteConfig.contact.github, LinkedIn: siteConfig.contact.linkedin }).filter(([, href]) => href).map(([label, href]) => ({ label, href }))].filter(item => item.label.toLocaleLowerCase('pt').includes(query.toLocaleLowerCase('pt')))
 
   function handleLogoClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (pathname === '/') {
       e.preventDefault()
       window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
+  function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    if (href.startsWith('/#') && pathname === '/') {
+      e.preventDefault()
+      const targetId = href.substring(2)
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setMenu(false)
+    } else {
+      setMenu(false)
     }
   }
 
@@ -46,15 +57,15 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" onClick={handleLogoClick} className="wordmark" aria-label="Jorge Tavares, início">jorge<span className="accent">.</span><span className="wordmark-surname">tavares</span><span className="wordmark-slash">/</span></Link>
-        <nav className="desktop-nav" aria-label="Navegação principal">{navigation.slice(1).map(item => <Link key={item.href} href={item.href}>{item.label}{item.label === 'Labs' && <span className="nav-dot" />}</Link>)}</nav>
+        <nav className="desktop-nav" aria-label="Navegação principal">{navigation.slice(1).map(item => <Link key={item.href} href={item.href} onClick={(e) => handleNavClick(e, item.href)}>{item.label}{item.label === 'Labs' && <span className="nav-dot" />}</Link>)}</nav>
         <div className="header-tools"><span className="header-status"><i className="status-dot" />INFRA ONLINE</span><button className="command-trigger" onClick={() => { setOpen(true); setQuery(''); setSelected(0) }} aria-label="Abrir comandos, Control ou Command K">{isMac === null ? <span>K</span> : isMac ? <><Command size={13} /><span>K</span></> : <span>Ctrl K</span>}</button><button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-nav" aria-label={menu ? 'Fechar menu' : 'Abrir menu'}>{menu ? <X size={20} /> : <Menu size={20} />}</button></div>
       </div>
-      {menu && <nav id="mobile-nav" className="mobile-nav container" aria-label="Navegação móvel">{navigation.map(item => <Link key={item.href} href={item.href} onClick={() => setMenu(false)}>{item.label}<ArrowUpRight size={15} /></Link>)}</nav>}
+      {menu && <nav id="mobile-nav" className="mobile-nav container" aria-label="Navegação móvel">{navigation.map(item => <Link key={item.href} href={item.href} onClick={(e) => handleNavClick(e, item.href)}>{item.label}<ArrowUpRight size={15} /></Link>)}<a href={siteConfig.contact.github!} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)}>GitHub<ArrowUpRight size={15} /></a><a href={siteConfig.contact.linkedin!} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)}>LinkedIn<ArrowUpRight size={15} /></a></nav>}
     </header>
     <Dialog open={open} onOpenChange={setOpen}><DialogContent showCloseButton={false} className="sm:max-w-lg"><DialogHeader><DialogTitle>Navegar pelo portfólio</DialogTitle><DialogDescription>Procure uma página ou use as setas e Enter.</DialogDescription></DialogHeader><div className="command-search"><Search size={18} /><input autoFocus aria-label="Buscar página" role="combobox" aria-expanded="true" aria-controls="command-results" aria-activedescendant={commands.length ? `command-${selected}` : undefined} value={query} placeholder="Para onde vamos?" onChange={event => { setQuery(event.target.value); setSelected(0) }} onKeyDown={event => {
       if (event.nativeEvent.isComposing || event.keyCode === 229) return
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setSelected(value => (value + (event.key === 'ArrowDown' ? 1 : -1) + commands.length) % Math.max(1, commands.length)) }
-      if (event.key === 'Enter' && commands[selected]) { event.preventDefault(); navigate(commands[selected].href) }
-    }} /><kbd>esc</kbd></div><div id="command-results" role="listbox" aria-label="Páginas" ref={list} className="command-results">{commands.map((item, index) => <button id={`command-${index}`} role="option" aria-selected={selected === index} key={item.href} onMouseEnter={() => setSelected(index)} onClick={() => navigate(item.href)}>{item.label}<ArrowUpRight size={16} /></button>)}{!commands.length && <p>Nenhuma página encontrada.</p>}</div></DialogContent></Dialog>
+      if (event.key === 'Enter' && commands[selected]) { event.preventDefault(); if ((commands[selected] as any).isDownload) { window.open(commands[selected].href, '_blank'); setOpen(false); } else navigate(commands[selected].href) }
+    }} /><kbd>esc</kbd></div><div id="command-results" role="listbox" aria-label="Páginas" ref={list} className="command-results">{commands.map((item, index) => <button id={`command-${index}`} role="option" aria-selected={selected === index} key={item.href} onMouseEnter={() => setSelected(index)} onClick={() => { if ((item as any).isDownload) { window.open(item.href, '_blank'); setOpen(false) } else { navigate(item.href) } }}>{item.label}<ArrowUpRight size={16} /></button>)}{!commands.length && <p>Nenhuma página encontrada.</p>}</div></DialogContent></Dialog>
   </>
 }

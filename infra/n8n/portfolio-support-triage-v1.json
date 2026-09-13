@@ -1,0 +1,100 @@
+{
+  "name": "Portfolio — Support Triage v1",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "path": "portfolio-support-triage-v1",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e2f7b889-b883-42e7-9d62-79cbb45f9bd2",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [ 200, 300 ],
+      "webhookId": "portfolio-support-triage-v1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Portfolio Labs Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const startedAt = Date.now();\nconst input = $input.first().json.body || {};\n\nfunction normalize(text) {\n  return text ? text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase() : '';\n}\n\nconst rawMessage = input.message || '';\nlet inputTextStr = JSON.stringify({ message: rawMessage });\nif (inputTextStr.length > 2500) {\n    inputTextStr = inputTextStr.substring(0, 2497) + '...';\n} else if (inputTextStr.length < 1) {\n    inputTextStr = '{}';\n}\n\nconst text = normalize(rawMessage);\nconst outage = /fora do ar|indisponivel|nao consigo acessar|nao funciona|parou|erro 500|urgente/.test(text);\nconst billing = /cobranca|fatura|pagamento|reembolso|cobrado|cartao/.test(text);\nconst account = /senha|login|acesso|conta|autenticacao/.test(text);\nconst frustrated = /absurdo|frustr|irrit|insatisfeit|pessimo|novamente|de novo/.test(text);\n\nconst category = billing ? 'Faturamento' : account ? 'Acesso e conta' : outage ? 'Incidente técnico' : 'Dúvida sobre o produto';\n\nconst outPriority = outage ? 'Alta' : billing || account ? 'Média' : 'Baixa';\nconst dbPriority = outage ? 'high' : billing || account ? 'medium' : 'low';\n\nconst sentiment = frustrated ? 'Frustração' : /obrigad|excelente|gostei/.test(text) ? 'Positivo' : 'Neutro';\nconst summary = `Solicitação sobre ${category.toLowerCase()}: ${rawMessage.slice(0, 180)}${rawMessage.length > 180 ? '…' : ''}`;\nconst department = billing ? 'Financeiro' : account || outage ? 'Suporte técnico' : 'Atendimento';\nconst recommendedAction = outage ? 'Verificar o incidente, confirmar o impacto e retornar ao cliente com a próxima atualização.' : billing ? 'Conferir o histórico de cobrança e solicitar a referência da transação por um canal seguro.' : account ? 'Confirmar a identidade por um canal seguro e orientar a recuperação de acesso.' : 'Esclarecer a dúvida e encaminhar a documentação mais relevante.';\n\nconst latency_ms = Math.max(0, Date.now() - startedAt);\n\nreturn {\n  input_text: inputTextStr,\n  category: category,\n  priority: dbPriority,\n  summary: summary,\n  suggested_action: recommendedAction,\n  needs_human: false,\n  confidence: null,\n  latency_ms: latency_ms,\n\n  out_category: category,\n  out_priority: outPriority,\n  out_sentiment: sentiment,\n  out_summary: summary,\n  out_department: department,\n  out_recommendedAction: recommendedAction,\n  request_id: input.request_id || ''\n};"
+      },
+      "id": "e93f3d79-6df3-4eb0-bb2e-07f9c2d15bd8",
+      "name": "Support Triage Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [ 400, 300 ]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "schema": "public",
+        "table": "support_triage",
+        "columns": "input_text,category,priority,summary,suggested_action,needs_human,confidence,latency_ms",
+        "options": {}
+      },
+      "id": "fb630dc6-3df5-430c-99d9-bb836173b9ac",
+      "name": "Supabase Insert",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [ 600, 300 ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"category\": \"{{$node[\"Support Triage Code\"].json.out_category}}\",\n  \"priority\": \"{{$node[\"Support Triage Code\"].json.out_priority}}\",\n  \"sentiment\": \"{{$node[\"Support Triage Code\"].json.out_sentiment}}\",\n  \"summary\": \"{{$node[\"Support Triage Code\"].json.out_summary}}\",\n  \"department\": \"{{$node[\"Support Triage Code\"].json.out_department}}\",\n  \"recommendedAction\": \"{{$node[\"Support Triage Code\"].json.out_recommendedAction}}\",\n  \"request_id\": \"{{$node[\"Support Triage Code\"].json.request_id}}\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "40b4bc3c-2a6d-4ff5-b9b9-d2b4b4eb62bc",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [ 800, 300 ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Support Triage Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Support Triage Code": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Insert": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}
