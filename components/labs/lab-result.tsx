@@ -1,0 +1,17 @@
+'use client'
+
+import { useState } from 'react'
+import { Braces, Check, Copy, ArrowUpRight } from 'lucide-react'
+import type { LabResult as Result } from '@/lib/labs/contracts'
+
+export function LabResult({ result, busy }: { result: Result | null; busy: boolean }) {
+  const [json, setJson] = useState(false)
+  const [copyMessage, setCopyMessage] = useState('')
+  async function copy() {
+    if (!result) return
+    try { await navigator.clipboard.writeText(JSON.stringify(result, null, 2)); setCopyMessage('Copiado') } catch { setCopyMessage('Não foi possível copiar. Selecione o JSON para copiar manualmente.') }
+  }
+  const labels: Record<string, string> = { intent: 'Intenção', urgency: 'Urgência', fit: 'Compatibilidade', category: 'Categoria', priority: 'Prioridade', sentiment: 'Sentimento', department: 'Departamento' }
+  const isWorkflow = result && 'executionId' in result
+  return <div className="lab-result"><div className="output-header"><span>02 / SAÍDA ESTRUTURADA</span><span>JSON READY</span></div>{!result ? <div className="result-empty" role="status"><Braces size={36} strokeWidth={1} /><h3>{busy ? 'Conectando as etapas…' : 'Contexto entra. Clareza sai.'}</h3><p>{busy ? 'Acompanhe a execução no fluxo acima.' : 'Execute o experimento para inspecionar o resultado estruturado.'}</p><span className="result-empty-line" /></div> : <div className="result-content"><div className="result-toolbar"><span className={isWorkflow && result.status === 'error' ? 'result-state error-state' : 'result-state'}><Check size={13} />{isWorkflow && result.status === 'error' ? 'Falha simulada' : 'Simulação concluída'}</span><div><button className="text-button" onClick={() => setJson(!json)}>{json ? 'Ver resumo' : 'Ver JSON'}</button><button className="icon-button" onClick={copy} aria-label="Copiar resultado JSON"><Copy size={13} /></button></div></div><span className="sr-only" role="status">{copyMessage}</span>{json || isWorkflow ? <pre className="json-output" tabIndex={0} aria-label="Resultado JSON">{JSON.stringify(result, null, 2)}</pre> : <><div className="result-main">{'score' in result ? <><div className="score-value">{result.score}<span>/100</span></div><div><span className="result-label">PONTUAÇÃO SIMULADA</span><p>{result.fit}</p></div></> : <><div className="priority-value">{result.priority}</div><div><span className="result-label">PRIORIDADE SIMULADA</span><p>{result.department}</p></div></>}</div><dl className="result-details">{Object.entries(result).filter(([key]) => key in labels).map(([key, value]) => <div key={key}><dt>{labels[key]}</dt><dd>{String(value)}</dd></div>)}</dl><div className="result-summary"><span className="result-label">RESUMO</span><p>{result.summary}</p></div><div className="recommended-action"><ArrowUpRight size={17} /><div><span className="result-label">PRÓXIMA AÇÃO RECOMENDADA</span><p>{result.recommendedAction}</p></div></div></>}</div>}</div>
+}
