@@ -1,4 +1,5 @@
 import 'server-only'
+import { HttpError } from './http'
 import type { LeadRequest, LeadResponse, SupportRequest, SupportResponse, WorkflowRequest, WorkflowResponse } from './contracts'
 
 export interface LabService {
@@ -169,6 +170,7 @@ const liveService: LabService = {
       })
 
       if (!response.ok) {
+        if (response.status === 400) throw new HttpError(400, 'Informe uma descrição do fluxo.')
         throw new Error(`O webhook n8n retornou erro: ${response.status}`)
       }
 

@@ -31,6 +31,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
     if (error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)) return NextResponse.json({ error: 'A execução excedeu o tempo limite no n8n. Tente novamente.' }, { status: 504, headers: { ...baseHeaders, 'X-Lab-Mode': 'error' } })
     
     // Explicit return for generic backend failure
-    return NextResponse.json({ error: 'Não foi possível executar a demonstração agora. Tente novamente em instantes.' }, { status: 500, headers: { ...baseHeaders, 'X-Lab-Mode': 'error' } })
+    return NextResponse.json({ error: 'Não foi possível executar o workflow agora. Tente novamente em instantes.' }, { status: 500, headers: { ...baseHeaders, 'X-Lab-Mode': 'error' } })
   }
 }
