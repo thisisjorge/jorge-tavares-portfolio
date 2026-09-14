@@ -16,7 +16,7 @@ export const navigation = [
 export const labs = [
   { slug: 'lead-qualification', number: '01', name: 'Qualificação de leads', category: 'IA + AUTOMAÇÃO', description: 'De uma mensagem aberta a uma oportunidade estruturada. Experimente um fluxo de qualificação comercial.', short: 'O contexto certo, antes da primeira conversa.', steps: ['Entrada', 'Validação', 'Análise', 'Qualificação', 'Saída'], tech: ['Next.js', 'API REST', 'Structured outputs'], status: 'LIVE · n8n' },
   { slug: 'support-triage', number: '02', name: 'Triagem de suporte', category: 'IA + OPERAÇÕES', description: 'Classifique solicitações, identifique prioridades e encaminhe cada ticket para a equipe certa.', short: 'Cada solicitação no lugar certo.', steps: ['Ticket', 'Classificação', 'Prioridade', 'Encaminhamento'], tech: ['TypeScript', 'Classificação', 'API REST'], status: 'LIVE · n8n' },
-  { slug: 'automation-visualizer', number: '03', name: 'Automação em movimento', category: 'WORKFLOWS + DADOS', description: 'Acompanhe uma execução de ponta a ponta. Inspecione etapas, simule uma falha e veja a resposta estruturada.', short: 'Da entrada à resposta. Sem caixas-pretas.', steps: ['Webhook', 'Validate', 'Transform', 'AI', 'Database', 'Response'], tech: ['Webhooks', 'Workflow design', 'JSON'], status: 'DEMO / MOCK' },
+  { slug: 'automation-visualizer', number: '03', name: 'Automação em movimento', category: 'WORKFLOWS + DADOS', description: 'Acompanhe uma execução de ponta a ponta. Inspecione etapas, simule uma falha e veja a resposta estruturada.', short: 'Da entrada à resposta. Sem caixas-pretas.', steps: ['Webhook', 'Validate', 'Transform', 'AI', 'Database', 'Response'], tech: ['Webhooks', 'Workflow design', 'JSON'], status: 'LIVE' },
 ] as const
 
 export type LabSlug = (typeof labs)[number]['slug']
@@ -44,7 +44,7 @@ export const courses = [
   { group: 'FORMAÇÃO ACADÊMICA', courses: [
     { title: 'Análise e Desenvolvimento de Sistemas', subtitle: 'Universidade Tiradentes — Unit (Conclusão: 2026.2)' }
   ]},
-  { group: 'FIAP — Nano Courses 2026', courses: [
+  { group: 'FIAP — Courses 2026', courses: [
     { title: 'Marketing em Plataformas de Social Media', subtitle: '60h' },
     { title: 'Prompt Engineering', subtitle: '80h' },
     { title: 'Agentes Autônomos / Agentic AI', subtitle: '40h' },
