@@ -13,8 +13,21 @@ export const metadata: Metadata = {
   title: { default: 'Jorge Tavares — Web, automação e IA', template: '%s — Jorge Tavares' },
   description: siteConfig.description,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', locale: 'pt_BR', siteName: siteConfig.name, title: 'Jorge Tavares — Sistemas conectados', description: siteConfig.description, url: siteConfig.url },
-  twitter: { card: 'summary_large_image', title: 'Jorge Tavares — Sistemas conectados', description: siteConfig.description },
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: siteConfig.name,
+    title: 'Jorge Tavares — Interfaces claras. Sistemas conectados.',
+    description: 'Construo aplicações web e automações que conectam ferramentas, dados e IA. Da interface que você usa ao processo que acontece por trás.',
+    url: siteConfig.url,
+    images: [{ url: '/og-jorge-v3.png', width: 1200, height: 630, alt: 'Jorge Tavares — Interfaces claras. Sistemas conectados.' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Jorge Tavares — Interfaces claras. Sistemas conectados.',
+    description: 'Construo aplicações web e automações que conectam ferramentas, dados e IA. Da interface que você usa ao processo que acontece por trás.',
+    images: ['/og-jorge-v3.png'],
+  },
   icons: {
     icon: [
       { url: '/favicon-16x16.png?v=4', sizes: '16x16', type: 'image/png' },
