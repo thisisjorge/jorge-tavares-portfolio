@@ -1,7 +1,13 @@
 import Link from 'next/link'
-import { ArrowUpRight, FlaskConical } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { labs } from '@/lib/site-config'
 
-export function LabsSection() {
-  return <section id="labs" className="labs-section"><div className="container section"><div className="section-kicker"><span className="eyebrow">02 / LABORATÓRIO ABERTO</span><span className="lab-mode"><i className="status-dot" />3/3 CONECTADOS</span></div><div className="labs-intro"><div><h2>Não são screenshots.<br /><span className="accent">Experimente.</span></h2><p>Preencha, execute, inspecione. Pequenos sistemas para<br className="desktop-break" /> mostrar o que acontece entre a entrada e a resposta.</p></div><div className="lab-symbol" aria-hidden="true"><FlaskConical size={46} strokeWidth={1} /><span>PLAYGROUND / V.01</span></div></div><div className="labs-list">{labs.map(lab => <Link href={`/labs/${lab.slug}`} key={lab.slug} className="lab-row"><span className="lab-number">LAB_{lab.number}</span><div className="lab-row-title"><h3>{lab.name}</h3><p>{lab.short}</p></div><span className="lab-category"><span className={lab.status.includes('LIVE') ? 'lab-status-badge live' : 'lab-status-badge'}>{lab.status}</span><span className="lab-category-text">{lab.category}</span></span><span className="lab-row-arrow"><ArrowUpRight size={21} /></span></Link>)}</div><p className="labs-disclaimer">Todos os experimentos operam via Vercel e n8n. Use apenas dados fictícios para testes.</p></div></section>
+export function LabsSection({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? 'h1' : 'h2'
+  return <section id="labs" className="labs-section" aria-labelledby="labs-title"><div className="container section">
+    <div className="section-kicker"><span className="eyebrow">02 / Laboratório aberto</span><span className="section-note">Experimentos interativos</span></div>
+    <div className="section-heading"><Heading id="labs-title">Sistemas abertos<br /><span>à experimentação.</span></Heading><p>Use um exemplo, execute o fluxo e inspecione a resposta. Cada Lab conecta esta interface a uma automação real.</p></div>
+    <div className="labs-list">{labs.map(lab => <Link href={`/labs/${lab.slug}`} key={lab.slug} className="lab-row"><span className="lab-number">{lab.number}</span><div className="lab-row-title"><h3>{lab.name}</h3><p>{lab.description}</p></div><span className="lab-row-cta">Abrir experimento <ArrowUpRight size={20} aria-hidden="true" /></span></Link>)}</div>
+    <p className="labs-disclaimer">Use apenas dados fictícios. Os exemplos estão disponíveis dentro de cada Lab.</p>
+  </div></section>
 }

@@ -1,16 +1,22 @@
-import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Check, Database, Workflow } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
 import { projects } from '@/lib/site-config'
 
 export function SelectedWork() {
-  return <section id="work" className="section container"><div className="section-kicker"><span className="eyebrow">01 / PROJETOS SELECIONADOS</span><span className="meta">IDEIAS CONSTRUÍDAS, NÃO APENAS DESENHADAS.</span></div><div className="section-heading"><h2>Menos trabalho manual.<br /><span>Mais possibilidades.</span></h2><p>Uma seleção de projetos autorais.<br />Problemas reais, protótipos para explorar.</p></div><div className="work-grid">{projects.map((project, index) => {
-    const isExternal = !!(project as any).link;
-    const LinkWrapper: any = isExternal ? 'a' : Link;
-    const linkProps = isExternal ? { href: (project as any).link, target: '_blank', rel: 'noopener noreferrer' } : { href: `/labs/${project.slug}` };
-    
-    return <LinkWrapper key={project.number} {...linkProps} className="work-project" aria-label={`Explorar ${project.title}`}><div className={`project-preview project-preview-${index}`}>
-    <div className="preview-top"><span><i className="status-dot" />{index === 0 ? 'LEAD QUALIFICATION' : index === 1 ? 'WORKFLOW EXPLORER' : 'WEBSITE INSTITUCIONAL'}</span><span>{isExternal ? 'PROJETO' : 'DEMO'} / {project.number}</span></div>
-    {index === 0 ? <div className="lead-preview"><div className="mini-input"><span className="mini-label">ENTRADA NÃO ESTRUTURADA</span><p>“Precisamos conectar nosso formulário ao CRM e automatizar o primeiro contato.”</p><span className="preview-tag">Exemplo fictício</span></div><div className="mini-connector"><ArrowDown size={15} /><span>analisar · classificar · estruturar</span></div><div className="mini-output"><div><span className="mini-label">INTENÇÃO IDENTIFICADA</span><strong>Automação de processos</strong></div><span className="output-check"><Check size={15} /> Estruturado</span></div></div> : index === 1 ? <div className="workflow-preview"><div className="mini-workflow"><div><span className="mini-node"><Braces size={23} strokeWidth={1.4} /></span><strong>Webhook</strong><small>receber</small></div><span className="mini-line" /><div><span className="mini-node featured"><Workflow size={23} strokeWidth={1.4} /></span><strong>Processar</strong><small>transformar</small></div><span className="mini-line" /><div><span className="mini-node"><Database size={23} strokeWidth={1.4} /></span><strong>Dados</strong><small>responder</small></div></div><div className="workflow-preview-footer"><span className="status-dot" /><span>Inspecione cada etapa de uma execução.</span><ArrowRight size={14} /></div></div> : <div className="lapidar-preview" style={{ padding: '60px 40px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'center', justifyContent: 'center', height: '100%' }}><span className="mini-node featured" style={{ width: 64, height: 64 }}><ArrowUpRight size={28} strokeWidth={1.5} /></span><strong style={{ fontFamily: 'var(--font-geist)', fontSize: 16, letterSpacing: '-0.5px' }}>clinicalapidarestetica.com.br</strong><small style={{ fontSize: 11, color: '#9ea696', textAlign: 'center' }}>Experiência responsiva com integração via WhatsApp</small></div>}
-    <span className="preview-open"><ArrowUpRight size={19} /></span></div><div className="project-meta"><span>{project.category}</span><span><i className="status-dot" />{project.status}</span></div><div className="project-title"><h3>{project.title}</h3>{isExternal ? <span style={{ fontSize: 11, color: '#95a185', letterSpacing: '0.5px' }}>VISITAR SITE ↗</span> : <ArrowUpRight size={22} />}</div><p className="project-description">{project.description}</p><div className="tech-list">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div></LinkWrapper>
-  })}</div></section>
+  const project = projects.find(item => item.slug === 'clinica-lapidar')
+  if (!project?.link) return null
+  return <section id="work" className="work-section paper" aria-labelledby="work-title"><div className="container section">
+    <div className="section-kicker"><span className="eyebrow">01 / Trabalho selecionado</span><span className="section-note">Website publicado</span></div>
+    <div className="section-heading"><h2 id="work-title">Do projeto<br />ao navegador.</h2><p>Uma presença digital para apresentar serviços e facilitar o primeiro contato.</p></div>
+    <article className="case-study">
+      <a href={project.link} target="_blank" rel="noopener noreferrer" className="case-image-link" aria-label="Visitar o site da Clínica Lapidar, abre em nova aba">
+        <div className="case-image-frame"><Image src="/clinic-published.jpg" alt="Página publicada da Clínica Lapidar, com apresentação da clínica e acesso aos tratamentos." width={1440} height={1000} sizes="(max-width: 900px) 100vw, 65vw" loading="eager" /></div>
+        <span className="case-image-caption">clinicalapidarestetica.com.br <ArrowUpRight size={18} aria-hidden="true" /></span>
+      </a>
+      <div className="case-copy"><p className="eyebrow">Web / Saúde & estética</p><h3>{project.title}</h3>
+        <dl className="case-details"><div><dt>O contexto</dt><dd>Apresentar a clínica e seus tratamentos, com caminhos claros para contato e localização.</dd></div><div><dt>A entrega</dt><dd>Website institucional responsivo, domínio próprio e integração com WhatsApp e Google Maps.</dd></div><div><dt>Stack</dt><dd>{project.tech.join(' · ')}</dd></div></dl>
+        <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-link">Visitar site publicado <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> (abre em nova aba)</span></a>
+      </div>
+    </article>
+  </div></section>
 }
