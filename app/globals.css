@@ -134,15 +134,26 @@
 .case-details { margin: 28px 0 14px; display: grid; gap: 22px; }
 .case-details dt { font-size: 13px; color: var(--muted-foreground); margin-bottom: 6px; }
 .case-details dd { margin: 0; font-size: 16px; line-height: 1.6; }
+.selected-cases { display: grid; gap: clamp(56px, 8vw, 112px); }
+.selected-cases .case-study + .case-study { border-top: 1px solid var(--border); padding-top: clamp(56px, 8vw, 96px); }
+.case-study--featured .case-image-frame { position: relative; background: #11131a; }
+.case-study--featured .case-image-frame > img:first-child { aspect-ratio: 1.44; }
+.case-study--featured .case-detail-image { position: absolute; right: 3%; bottom: 4%; width: 21%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; border: 3px solid #25252a; border-radius: 11px; box-shadow: 0 12px 32px #0008; }
+.case-summary { max-width: 42ch; margin-top: 18px; font-size: 17px; line-height: 1.6; }
+.case-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; }
 
 .labs-section { background: var(--background); }
+.labs-group-title { margin-bottom: 20px; color: var(--muted-foreground); font: 400 12px/1.6 var(--font-geist-mono),monospace; letter-spacing: .025em; text-transform: uppercase; }
+.labs-group-title--later { margin-top: 64px; }
 .lab-row { display: grid; grid-template-columns: 24px minmax(0,1fr); align-items: start; gap: 14px; padding-block: 30px; border-top: 1px solid var(--border); transition: background var(--motion-fast); }
 .lab-row:last-child { border-bottom: 1px solid var(--border); }
 .lab-row:hover { background: #222126; }
 .lab-number { font: 13px/2.4 var(--font-geist-mono),monospace; color: var(--muted-foreground); }
-.lab-row-title h3 { font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 450; line-height: 1.2; letter-spacing: -.035em; }
+.lab-row-title h3,.lab-row-title h4 { font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 450; line-height: 1.2; letter-spacing: -.035em; }
 .lab-row-title p { max-width: 57ch; color: var(--muted-foreground); font-size: 16px; margin-top: 12px; }
 .lab-row-cta { grid-column: 2; display: flex; align-items: center; gap: 18px; min-height: 44px; font-size: 14px; color: var(--primary); }
+.lab-row--static,.lab-row--static:hover { background: transparent; }
+.lab-row--static .lab-row-cta { color: var(--muted-foreground); }
 .labs-disclaimer { font-size: 13px; color: var(--muted-foreground); margin-top: 24px; }
 .capabilities-section { border-top: 1px solid var(--border); display: grid; gap: 40px; padding-top: 64px; }
 .capabilities-heading h2 { font-size: clamp(2rem, 3.3vw, 3.3rem); margin-top: 22px; }
