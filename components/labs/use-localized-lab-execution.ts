@@ -6,6 +6,7 @@ import { getLabCopy } from '@/lib/lab-copy'
 import type { LabSlug } from '@/lib/site-content'
 import type { LabResult } from '@/lib/labs/contracts'
 import { executeLab } from '@/lib/labs/client'
+import { LAB_CLIENT_TIMEOUT_MS } from '@/lib/labs/timeouts'
 
 function waitForAnimation(milliseconds: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
@@ -32,7 +33,7 @@ export function useLocalizedLabExecution(slug: LabSlug, stepCount: number, local
     const started = performance.now()
     const count = slug === 'automation-visualizer' && (payload as { simulateError: boolean }).simulateError ? 4 : stepCount
     const timer = setInterval(() => { if (!controller.signal.aborted) { const duration = performance.now() - started; setElapsed(duration); setStage(Math.min(Math.floor(duration / 420), count - 1)) } }, 100)
-    const timeout = setTimeout(() => controller.abort('timeout'), 10_000)
+    const timeout = setTimeout(() => controller.abort('timeout'), LAB_CLIENT_TIMEOUT_MS)
     try {
       const [data] = await Promise.all([executeLab(slug, payload, controller.signal), waitForAnimation(count * 420, controller.signal)])
       if (controller.signal.aborted) return

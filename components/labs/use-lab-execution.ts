@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { LabSlug } from '@/lib/site-config'
 import type { LabResult } from '@/lib/labs/contracts'
 import { executeLab } from '@/lib/labs/client'
+import { LAB_CLIENT_TIMEOUT_MS } from '@/lib/labs/timeouts'
 
 function waitForAnimation(milliseconds: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
@@ -35,14 +36,14 @@ export function useLabExecution(slug: LabSlug, stepCount: number) {
       setElapsed(duration)
       setStage(Math.min(Math.floor(duration / 420), count - 1))
     }, 100)
-    const timeout = setTimeout(() => controller.abort('timeout'), 10_000)
+    const timeout = setTimeout(() => controller.abort('timeout'), LAB_CLIENT_TIMEOUT_MS)
     try {
       const [data] = await Promise.all([executeLab(slug, payload, controller.signal), waitForAnimation(count * 420, controller.signal)])
       if (controller.signal.aborted) return
       setResult(data); setElapsed(performance.now() - started)
       setStage('failedStep' in data && data.failedStep ? count - 1 : stepCount)
     } catch (cause) {
-      if (!controller.signal.aborted || controller.signal.reason === 'timeout') setError(controller.signal.reason === 'timeout' ? 'Tempo limite de 10 segundos excedido. Tente novamente.' : cause instanceof Error ? cause.message : 'Não foi possível executar. Verifique sua conexão.')
+      if (!controller.signal.aborted || controller.signal.reason === 'timeout') setError(controller.signal.reason === 'timeout' ? 'Tempo limite de 65 segundos excedido. Tente novamente.' : cause instanceof Error ? cause.message : 'Não foi possível executar. Verifique sua conexão.')
     } finally {
       clearInterval(timer); clearTimeout(timeout)
       if (active.current === controller) {
