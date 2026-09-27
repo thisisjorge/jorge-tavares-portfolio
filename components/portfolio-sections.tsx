@@ -11,6 +11,10 @@ export function CapabilitiesSection({ locale }: { locale: Locale }) {
   </section>
 }
 
+function CourseGroup({ group, courses }: { group: string; courses: readonly { title: string; subtitle: string }[] }) {
+  return <div className="course-group"><h4>{group}</h4><ul>{courses.map(course => <li key={course.title}><strong>{course.title}</strong><span>{course.subtitle}</span></li>)}</ul></div>
+}
+
 export function AboutSection({ locale }: { locale: Locale }) {
   const { about, courses } = getContent(locale)
   const cvSuffix = locale === 'pt' ? '' : '-en'
@@ -20,10 +24,17 @@ export function AboutSection({ locale }: { locale: Locale }) {
       <div className="about-copy"><h2 id="about-title">{about.title}<br /><span>{about.accent}</span></h2>{about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<div className="cv-actions"><a href={`/jorge-tavares-cv-ats${cvSuffix}.pdf`} download className="action action-secondary">{about.cvAts}</a><a href={`/jorge-tavares-cv-visual${cvSuffix}.pdf`} download className="text-link">{about.cvVisual}</a></div><p className="cv-note">{about.cvNote}</p></div>
       <div className="about-diagram"><SystemDiagram locale={locale} /><p className="diagram-note">{about.diagramNote}</p></div>
     </div>
-    <div className="learning-section"><div className="learning-heading"><span className="eyebrow">{about.education}</span><h3>{about.study}</h3></div><div className="learning-content">
+    <div className="learning-section">
+      <div className="learning-heading"><span className="eyebrow">{about.education}</span><h3>{about.study}</h3></div>
       <div className="academic-course">{courses[0].courses.map(course => <div key={course.title}><h4>{course.title}</h4><p>{course.subtitle}</p></div>)}</div>
-      <details className="education-details"><summary>{about.details} <span aria-hidden="true">+</span></summary><div className="courses-grid">{courses.slice(1).map(group => <div key={group.group} className="course-group"><h4>{group.group}</h4><ul>{group.courses.map(course => <li key={course.title}><strong>{course.title}</strong><span>{course.subtitle}</span></li>)}</ul></div>)}</div></details>
-    </div></div>
+      <details className="education-details">
+        <summary>{about.details} <span aria-hidden="true">+</span></summary>
+        <div className="courses-grid">
+          <div className="course-column">{courses.slice(1, 3).map(group => <CourseGroup key={group.group} {...group} />)}</div>
+          <div className="course-column course-column-existing">{courses.slice(3).map(group => <CourseGroup key={group.group} {...group} />)}</div>
+        </div>
+      </details>
+    </div>
   </div></section>
 }
 
