@@ -12,7 +12,7 @@ const pt = {
   meta: { title: 'Jorge Tavares | Web, automação e IA', description: 'Sistemas digitais que conectam web, automação e inteligência artificial. Projetos autorais e experimentos interativos de Jorge Tavares.', ogTitle: 'Jorge Tavares | Interfaces claras. Sistemas conectados.', ogDescription: 'Construo aplicações web e automações que conectam ferramentas, dados e IA. Da interface que você usa ao processo que acontece por trás.', labsTitle: 'Labs | Experimentos interativos' },
   navigation: [{ label: 'Início', hash: 'home' }, { label: 'Projetos', hash: 'work' }, { label: 'Labs', hash: 'labs' }, { label: 'Sobre', hash: 'about' }, { label: 'Contato', hash: 'contact' }],
   header: { home: 'Jorge Tavares, início', primary: 'Navegação principal', mobile: 'Navegação móvel', open: 'Abrir menu', close: 'Fechar menu', menu: 'Menu', commands: 'Abrir comandos, Control ou Command K', dialogTitle: 'Navegar pelo portfólio', dialogDescription: 'Procure uma página ou use as setas e Enter.', search: 'Buscar página', placeholder: 'Para onde vamos?', pages: 'Páginas', empty: 'Nenhuma página encontrada.', closeCommands: 'Fechar comandos', cvAts: 'Baixar CV ATS', cvVisual: 'Baixar CV visual' },
-  hero: { eyebrow: 'Jorge Tavares / Desenvolvimento web & automação', title: 'Interfaces claras.', accent: 'Sistemas conectados.', description: 'Construo aplicações web e automações que conectam ferramentas, dados e IA. Da interface que você usa ao processo que acontece por trás.', projects: 'Ver projetos', lab: 'Executar um Lab', asideLabel: 'Experimentos em destaque', notebook: 'Caderno de construção', notebookText: 'Sistemas que você pode colocar à prova.', featured: ['Mensagem em lead', 'Ticket em prioridade', 'Ideia em fluxo'], stack: 'Next.js · TypeScript · APIs · n8n', selected: 'Trabalho selecionado' },
+  hero: { eyebrow: 'Software Engineer | Automation & AI | Backend & Cloud', title: 'Interfaces claras.', accent: 'Sistemas conectados.', description: 'Construo aplicações web e automações que conectam ferramentas, dados e IA. Da interface que você usa ao processo que acontece por trás.', projects: 'Ver projetos', lab: 'Executar um Lab', asideLabel: 'Experimentos em destaque', notebook: 'Caderno de construção', notebookText: 'Sistemas que você pode colocar à prova.', featured: ['Mensagem em lead', 'Ticket em prioridade', 'Ideia em fluxo'], stack: 'Next.js · TypeScript · APIs · n8n', selected: 'Trabalho selecionado' },
   work: { kicker: '01 / Trabalho selecionado', note: 'Website publicado', title: 'Do projeto ao navegador.', description: 'Uma presença digital para apresentar serviços e facilitar o primeiro contato.', imageLabel: 'Visitar o site da Clínica Lapidar, abre em nova aba', imageAlt: 'Página publicada da Clínica Lapidar, com apresentação da clínica e acesso aos tratamentos.', category: 'Web / Saúde & estética', context: 'O contexto', contextText: 'Apresentar a clínica e seus tratamentos, com caminhos claros para contato e localização.', delivery: 'A entrega', deliveryText: 'Website institucional responsivo, domínio próprio e integração com WhatsApp e Google Maps.', stack: 'Stack', visit: 'Visitar site publicado', newTab: ' (abre em nova aba)' },
   labsSection: { kicker: '02 / Laboratório aberto', note: 'Experimentos interativos', title: 'Sistemas abertos', accent: 'à experimentação.', description: 'Use um exemplo, execute o fluxo e inspecione a resposta. Cada Lab conecta esta interface a uma automação real.', open: 'Abrir experimento', disclaimer: 'Use apenas dados fictícios. Os exemplos estão disponíveis dentro de cada Lab.' },
   capabilitiesSection: { kicker: '03 / Como construo', title: 'Entre a interface e os dados.', description: 'Trabalho nas conexões que fazem um sistema funcionar de ponta a ponta.' },
@@ -28,14 +28,48 @@ const pt = {
   ],
   project: { title: 'Clínica Lapidar', tech: ['Next.js', 'React', 'TailwindCSS'], link: 'https://clinicalapidarestetica.com.br/' },
   capabilities: [{ title: 'Web', items: ['Next.js e TypeScript', 'Interfaces de produto', 'Landing pages', 'Aplicações responsivas'] }, { title: 'Automação', items: ['n8n e webhooks', 'Integração de APIs', 'Desenho de workflows', 'Processos conectados'] }, { title: 'Inteligência artificial', items: ['Saídas estruturadas', 'Classificação de dados', 'Workflows com IA', 'Agentes e integrações'] }, { title: 'Backend & dados', items: ['PostgreSQL e Supabase', 'APIs REST', 'Validação de dados', 'Integrações server-side'] }],
-  courses: [{ group: 'FORMAÇÃO ACADÊMICA', courses: [{ title: 'Análise e Desenvolvimento de Sistemas', subtitle: 'Universidade Tiradentes - Unit (Conclusão: 2026.2)' }] }, { group: 'FIAP - Courses 2026', courses: [{ title: 'Marketing em Plataformas de Social Media', subtitle: '60h' }, { title: 'Prompt Engineering', subtitle: '80h' }, { title: 'Agentes Autônomos / Agentic AI', subtitle: '40h' }, { title: 'Customer Experience Management (CX)', subtitle: '40h' }, { title: 'Leadership Communication', subtitle: '40h' }, { title: 'Chatbots', subtitle: '60h' }, { title: 'Business Intelligence (BI)', subtitle: '40h' }, { title: 'User Experience (UX)', subtitle: '60h' }] }, { group: 'FORMAÇÃO COMPLEMENTAR', courses: [{ title: 'GitHub Foundations', subtitle: 'DataCamp, em colaboração com GitHub (9h)' }, { title: 'Aprenda IA com Google Cloud', subtitle: 'Capacita+ / Guinness World Records' }, { title: 'Serviços Administrativos', subtitle: 'SENAC (1200h)' }, { title: 'Auxiliar Administrativo', subtitle: 'Brastec (40h)' }] }],
+  courses: [
+    { group: 'FORMAÇÃO ACADÊMICA', courses: [
+      { title: 'Análise e Desenvolvimento de Sistemas', subtitle: 'Universidade Tiradentes - Unit (Conclusão: 2026.2)' },
+    ] },
+    { group: 'CERTIFICAÇÕES — 2026', courses: [
+      { title: 'AI Engineer for Developers Associate', subtitle: 'DataCamp · Certificação formal · Setembro de 2026 · Credential ID: AIEDA0013477543008' },
+      { title: 'Micro1 Certified Talent — AI Interview Certification', subtitle: 'micro1 · Setembro de 2026' },
+    ] },
+    { group: 'DATACAMP — BACKEND, CLOUD & DEVOPS — 2026', courses: [
+      { title: 'Intermediate Docker', subtitle: 'DataCamp' },
+      { title: 'Introduction to Kubernetes', subtitle: 'DataCamp' },
+      { title: 'DevOps Concepts', subtitle: 'DataCamp' },
+      { title: 'Introduction to FastAPI', subtitle: 'DataCamp' },
+      { title: 'Creating PostgreSQL Databases', subtitle: 'DataCamp' },
+      { title: 'CI/CD for Machine Learning', subtitle: 'DataCamp' },
+      { title: 'AWS Cloud Technology and Services', subtitle: 'DataCamp' },
+      { title: 'Azure API Management', subtitle: 'DataCamp' },
+    ] },
+    { group: 'FIAP - Courses 2026', courses: [
+      { title: 'Marketing em Plataformas de Social Media', subtitle: '60h' },
+      { title: 'Prompt Engineering', subtitle: '80h' },
+      { title: 'Agentes Autônomos / Agentic AI', subtitle: '40h' },
+      { title: 'Customer Experience Management (CX)', subtitle: '40h' },
+      { title: 'Leadership Communication', subtitle: '40h' },
+      { title: 'Chatbots', subtitle: '60h' },
+      { title: 'Business Intelligence (BI)', subtitle: '40h' },
+      { title: 'User Experience (UX)', subtitle: '60h' },
+    ] },
+    { group: 'FORMAÇÃO COMPLEMENTAR', courses: [
+      { title: 'GitHub Foundations', subtitle: 'DataCamp, em colaboração com GitHub (9h)' },
+      { title: 'Aprenda IA com Google Cloud', subtitle: 'Capacita+ / Guinness World Records' },
+      { title: 'Serviços Administrativos', subtitle: 'SENAC (1200h)' },
+      { title: 'Auxiliar Administrativo', subtitle: 'Brastec (40h)' },
+    ] },
+  ],
 } as const
 
 const en = {
   meta: { title: 'Jorge Tavares | Web, automation and AI', description: 'Web applications, workflow automation and systems integration built with Next.js, TypeScript, n8n, APIs and PostgreSQL.', ogTitle: 'Jorge Tavares | Web, Automation and AI', ogDescription: 'I build web applications and automations that connect tools, data and AI, from the interface to the systems behind it.', labsTitle: 'Labs | Interactive experiments' },
   navigation: [{ label: 'Home', hash: 'home' }, { label: 'Work', hash: 'work' }, { label: 'Labs', hash: 'labs' }, { label: 'About', hash: 'about' }, { label: 'Contact', hash: 'contact' }],
   header: { home: 'Jorge Tavares, home', primary: 'Primary navigation', mobile: 'Mobile navigation', open: 'Open menu', close: 'Close menu', menu: 'Menu', commands: 'Open commands, Control or Command K', dialogTitle: 'Navigate the portfolio', dialogDescription: 'Search for a page or use the arrow keys and Enter.', search: 'Search pages', placeholder: 'Where should we go?', pages: 'Pages', empty: 'No pages found.', closeCommands: 'Close commands', cvAts: 'Download ATS resume', cvVisual: 'Download visual resume' },
-  hero: { eyebrow: 'Jorge Tavares / Web development & automation', title: 'Clear interfaces.', accent: 'Connected systems.', description: 'I build web applications and automations that connect tools, data and AI, from the interface people use to the processes running behind it.', projects: 'View projects', lab: 'Run a Lab', asideLabel: 'Featured experiments', notebook: 'Build notebook', notebookText: 'Systems you can put to the test.', featured: ['Message to lead', 'Ticket to priority', 'Idea to workflow'], stack: 'Next.js · TypeScript · APIs · n8n', selected: 'Selected work' },
+  hero: { eyebrow: 'Software Engineer | Automation & AI | Backend & Cloud', title: 'Clear interfaces.', accent: 'Connected systems.', description: 'I build web applications and automations that connect tools, data and AI, from the interface people use to the processes running behind it.', projects: 'View projects', lab: 'Run a Lab', asideLabel: 'Featured experiments', notebook: 'Build notebook', notebookText: 'Systems you can put to the test.', featured: ['Message to lead', 'Ticket to priority', 'Idea to workflow'], stack: 'Next.js · TypeScript · APIs · n8n', selected: 'Selected work' },
   work: { kicker: '01 / Selected work', note: 'Published website', title: 'From project to browser.', description: 'A digital presence designed to present services and make first contact easier.', imageLabel: 'Visit the Clínica Lapidar website, opens in a new tab', imageAlt: 'Published Clínica Lapidar page presenting the clinic and links to its treatments.', category: 'Web / Health & aesthetics', context: 'Context', contextText: 'Present the clinic and its treatments, with clear paths to contact and location.', delivery: 'Delivery', deliveryText: 'Responsive institutional website with a custom domain and WhatsApp and Google Maps integrations.', stack: 'Stack', visit: 'Visit published website', newTab: ' (opens in a new tab)' },
   labsSection: { kicker: '02 / Open lab', note: 'Interactive experiments', title: 'Systems open', accent: 'for experimentation.', description: 'Use an example, run the workflow and inspect the response. Each Lab connects this interface to a live automation.', open: 'Open experiment', disclaimer: 'Use fictional data only. Examples are available inside each Lab.' },
   capabilitiesSection: { kicker: '03 / How I build', title: 'Between the interface and the data.', description: 'I work on the connections that make a system operate from end to end.' },
@@ -51,7 +85,41 @@ const en = {
   ],
   project: { title: 'Clínica Lapidar', tech: ['Next.js', 'React', 'TailwindCSS'], link: 'https://clinicalapidarestetica.com.br/' },
   capabilities: [{ title: 'Web', items: ['Next.js and TypeScript', 'Product interfaces', 'Landing pages', 'Responsive applications'] }, { title: 'Automation', items: ['n8n and webhooks', 'API integrations', 'Workflow design', 'Connected processes'] }, { title: 'Artificial intelligence', items: ['Structured outputs', 'Data classification', 'AI workflows', 'Agents and integrations'] }, { title: 'Backend & data', items: ['PostgreSQL and Supabase', 'REST APIs', 'Data validation', 'Server-side integrations'] }],
-  courses: [{ group: 'ACADEMIC EDUCATION', courses: [{ title: 'Systems Analysis and Development', subtitle: 'Universidade Tiradentes - Unit (Expected completion: 2026.2)' }] }, { group: 'FIAP - COURSES 2026', courses: [{ title: 'Marketing on Social Media Platforms', subtitle: '60h' }, { title: 'Prompt Engineering', subtitle: '80h' }, { title: 'Autonomous Agents / Agentic AI', subtitle: '40h' }, { title: 'Customer Experience Management (CX)', subtitle: '40h' }, { title: 'Leadership Communication', subtitle: '40h' }, { title: 'Chatbots', subtitle: '60h' }, { title: 'Business Intelligence (BI)', subtitle: '40h' }, { title: 'User Experience (UX)', subtitle: '60h' }] }, { group: 'ADDITIONAL TRAINING', courses: [{ title: 'GitHub Foundations', subtitle: 'DataCamp, in collaboration with GitHub (9h)' }, { title: 'Learn AI with Google Cloud', subtitle: 'Capacita+ / Guinness World Records' }, { title: 'Professional Training in Administrative Services', subtitle: 'SENAC (1,200h)' }, { title: 'Administrative Assistant', subtitle: 'Brastec (40h)' }] }],
+  courses: [
+    { group: 'ACADEMIC EDUCATION', courses: [
+      { title: 'Systems Analysis and Development', subtitle: 'Universidade Tiradentes - Unit (Expected completion: 2026.2)' },
+    ] },
+    { group: 'CERTIFICATIONS — 2026', courses: [
+      { title: 'AI Engineer for Developers Associate', subtitle: 'DataCamp · Formal certification · September 2026 · Credential ID: AIEDA0013477543008' },
+      { title: 'Micro1 Certified Talent — AI Interview Certification', subtitle: 'micro1 · September 2026' },
+    ] },
+    { group: 'DATACAMP — BACKEND, CLOUD & DEVOPS — 2026', courses: [
+      { title: 'Intermediate Docker', subtitle: 'DataCamp' },
+      { title: 'Introduction to Kubernetes', subtitle: 'DataCamp' },
+      { title: 'DevOps Concepts', subtitle: 'DataCamp' },
+      { title: 'Introduction to FastAPI', subtitle: 'DataCamp' },
+      { title: 'Creating PostgreSQL Databases', subtitle: 'DataCamp' },
+      { title: 'CI/CD for Machine Learning', subtitle: 'DataCamp' },
+      { title: 'AWS Cloud Technology and Services', subtitle: 'DataCamp' },
+      { title: 'Azure API Management', subtitle: 'DataCamp' },
+    ] },
+    { group: 'FIAP - COURSES 2026', courses: [
+      { title: 'Marketing on Social Media Platforms', subtitle: '60h' },
+      { title: 'Prompt Engineering', subtitle: '80h' },
+      { title: 'Autonomous Agents / Agentic AI', subtitle: '40h' },
+      { title: 'Customer Experience Management (CX)', subtitle: '40h' },
+      { title: 'Leadership Communication', subtitle: '40h' },
+      { title: 'Chatbots', subtitle: '60h' },
+      { title: 'Business Intelligence (BI)', subtitle: '40h' },
+      { title: 'User Experience (UX)', subtitle: '60h' },
+    ] },
+    { group: 'ADDITIONAL TRAINING', courses: [
+      { title: 'GitHub Foundations', subtitle: 'DataCamp, in collaboration with GitHub (9h)' },
+      { title: 'Learn AI with Google Cloud', subtitle: 'Capacita+ / Guinness World Records' },
+      { title: 'Professional Training in Administrative Services', subtitle: 'SENAC (1,200h)' },
+      { title: 'Administrative Assistant', subtitle: 'Brastec (40h)' },
+    ] },
+  ],
 } as const
 
 export const localizedContent = { pt, en } as const
