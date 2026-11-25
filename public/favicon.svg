@@ -1,5 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JT">
-  <rect x="2" y="2" width="60" height="60" rx="13" fill="#202024"/>
-  <path fill="#CEBBEF" d="M7 11h22v29c0 10-5 16-14 16-6 0-10-2-13-6l7-6c2 3 4 4 6 4 4 0 6-3 6-8V19H7z"/>
-  <path fill="#F4F2EE" d="M32 11h29v8H51v37h-9V19H32z"/>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24232d"/>
+      <stop offset="100%" stop-color="#121216"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="24%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#cebbef" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#cebbef" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f4f2ee" stop-opacity="0.20"/>
+      <stop offset="50%" stop-color="#cebbef" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f4f2ee" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="lav" x1="14" y1="16" x2="30" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e5d9fb"/>
+      <stop offset="100%" stop-color="#bda2ea"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#glow)"/>
+  <rect x="2.625" y="2.625" width="58.75" height="58.75" rx="15.375" fill="none" stroke="url(#border)" stroke-width="1.25"/>
+  <path fill="url(#lav)" d="M23 17h6.6v19.2c0 6.5-4.3 10.8-10.7 10.8-3.8 0-6.8-1.4-8.8-4.1l4.6-4.1c1.1 1.4 2.4 2.2 4.1 2.2 2.7 0 4.2-1.8 4.2-5V17z"/>
+  <path fill="#f4f2ee" d="M33 17h19.5v6h-6.4v23.5h-6.6V23H33v-6z"/>
+  <circle cx="51.2" cy="43.5" r="3.1" fill="#cebbef"/>
 </svg>
