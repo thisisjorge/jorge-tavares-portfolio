@@ -413,7 +413,7 @@ html { scrollbar-gutter: stable; }
 .desktop-nav a { position: relative; transition: color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard); }
 .desktop-nav a::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 8px; height: 1px; background: var(--primary); transform: scaleX(0); transform-origin: right; transition: transform var(--motion-normal) var(--ease-enter); }
 .desktop-nav a:hover::after,.desktop-nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.command-trigger { inline-size: 64px; white-space: nowrap; background: rgba(255,255,255,.02); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); transition: color var(--motion-fast), background var(--motion-fast), border-color var(--motion-fast); }
+.command-trigger { inline-size: 54px; gap: 5px; white-space: nowrap; font-family: var(--font-geist-mono),monospace; background: rgba(255,255,255,.02); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); transition: color var(--motion-fast), background var(--motion-fast), border-color var(--motion-fast); }
 .mobile-nav { position: absolute; top: calc(100% + 8px); left: 0; right: 0; width: min(100%, 720px); margin-inline: auto; padding: 14px 22px 20px; border: 1px solid var(--glass-border); border-radius: 22px; background: var(--glass-surface-strong); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow); animation: menu-enter var(--motion-normal) var(--ease-enter) both; }
 .mobile-nav a { transition: color var(--motion-fast), padding-color var(--motion-fast); }
 .mobile-nav a svg,.text-link svg,.lab-row-cta svg,.contact-email svg,.contact-links svg { transition: transform var(--motion-fast) var(--ease-standard); }

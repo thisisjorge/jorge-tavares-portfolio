@@ -16,7 +16,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
-  const [isMac, setIsMac] = useState<boolean | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const mobileNav = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
@@ -44,7 +43,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     router.refresh()
   }
   useEffect(() => {
-    setIsMac(navigator.userAgent.toUpperCase().includes('MAC'))
     const onScroll = () => setScrolled(window.scrollY > 18)
     const onKey = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setOpen(current => !current); setQuery(''); setSelected(0) } if (event.key === 'Escape' && mobileNav.current) { setMenu(false); menuButton.current?.focus() } }
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('keydown', onKey)
@@ -59,7 +57,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <div className="container header-inner">
         <Link href={homePath} onClick={handleLogoClick} className="wordmark" aria-label={copy.header.home}>jorge<span className="accent">.</span><span className="wordmark-surname">tavares</span><span className="wordmark-slash">/</span></Link>
         <nav className="desktop-nav" aria-label={copy.header.primary}>{navigation.slice(1).map(item => <Link key={item.href} href={item.href} onClick={(event) => handleNavClick(event, item.href)}>{item.label}{item.label === 'Labs' && <span className="nav-dot" />}</Link>)}</nav>
-        <div className="header-tools"><div className="language-switch" aria-label="Language"><button type="button" onClick={() => changeLocale('pt')} aria-pressed={locale === 'pt'}>PT</button><span aria-hidden="true">|</span><button type="button" onClick={() => changeLocale('en')} aria-pressed={locale === 'en'}>EN</button></div><button ref={commandButton} className="command-trigger" onClick={() => { setOpen(true); setQuery(''); setSelected(0) }} aria-label={copy.header.commands} aria-haspopup="dialog">{isMac ? <><Command size={13} aria-hidden="true" /><span>K</span></> : <span>Ctrl K</span>}</button><button ref={menuButton} className="menu-toggle" onClick={() => setMenu(current => !current)} aria-expanded={menu} aria-controls="mobile-nav" aria-label={menu ? copy.header.close : copy.header.open}>{menu ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}<span>{copy.header.menu}</span></button></div>
+        <div className="header-tools"><div className="language-switch" aria-label="Language"><button type="button" onClick={() => changeLocale('pt')} aria-pressed={locale === 'pt'}>PT</button><span aria-hidden="true">|</span><button type="button" onClick={() => changeLocale('en')} aria-pressed={locale === 'en'}>EN</button></div><button ref={commandButton} className="command-trigger" onClick={() => { setOpen(true); setQuery(''); setSelected(0) }} aria-label={copy.header.commands} aria-haspopup="dialog"><Command size={13} aria-hidden="true" /><span>K</span></button><button ref={menuButton} className="menu-toggle" onClick={() => setMenu(current => !current)} aria-expanded={menu} aria-controls="mobile-nav" aria-label={menu ? copy.header.close : copy.header.open}>{menu ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}<span>{copy.header.menu}</span></button></div>
       </div>
       {menu && <nav ref={mobileNav} id="mobile-nav" className="mobile-nav" aria-label={copy.header.mobile}>{navigation.map(item => <Link key={item.href} href={item.href} onClick={(event) => handleNavClick(event, item.href)}>{item.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>)}<a href={site.contact.github} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)}>GitHub<ArrowUpRight size={15} aria-hidden="true" /></a><a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)}>LinkedIn<ArrowUpRight size={15} aria-hidden="true" /></a></nav>}
     </header>
