@@ -2,7 +2,7 @@ import type { Locale } from '@/lib/i18n'
 import { htmlLang } from '@/lib/i18n'
 import { getContent, site, type LabSlug } from '@/lib/site-content'
 
-const LAST_MODIFIED = '2026-11-29'
+const LAST_MODIFIED = '2026-11-29T00:00:00-03:00'
 
 export function getHomeJsonLd(locale: Locale) {
   const copy = getContent(locale)

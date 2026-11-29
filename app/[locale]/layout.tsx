@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const path = `/${locale}`
   return {
     metadataBase: new URL(site.url),
+    verification: { google: 'BjQctc6GI_scZXAzvjUUeMxICnttllO0Pe9My1Tnciw' },
     title: { default: meta.title, template: `%s | ${site.name}` },
     description: meta.description,
     alternates: { canonical: path, languages: { 'pt-BR': '/pt', en: '/en', 'x-default': '/pt' } },
