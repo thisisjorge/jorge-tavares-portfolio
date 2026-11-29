@@ -40,7 +40,7 @@ export function SelectedWork({ locale }: { locale: Locale }) {
             <div><dt>{copy.stack}</dt><dd>{project.stack}</dd></div>
           </dl>
           <div className="case-links">
-            <a href={project.href} target="_blank" rel="noopener noreferrer" className="text-link">{visitText} <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only">{copy.newTab}</span></a>
+            <a href={project.href} target="_blank" rel="noopener noreferrer" className="text-link">{visitText}<span className="sr-only"> {project.title}</span> <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only">{copy.newTab}</span></a>
             {'repository' in project && <a href={project.repository} target="_blank" rel="noopener noreferrer" className="text-link">{copy.repository} <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only">{copy.newTab}</span></a>}
           </div>
         </div>

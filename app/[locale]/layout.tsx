@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(site.url),
     title: { default: meta.title, template: `%s | ${site.name}` },
     description: meta.description,
-    alternates: { canonical: path, languages: { 'pt-BR': '/pt', en: '/en', 'x-default': '/en' } },
+    alternates: { canonical: path, languages: { 'pt-BR': '/pt', en: '/en', 'x-default': '/pt' } },
     openGraph: { type: 'website', locale: ogLocale(locale), alternateLocale: locale === 'pt' ? ['en_US'] : ['pt_BR'], siteName: site.name, title: meta.ogTitle, description: meta.ogDescription, url: `${site.url}${path}`, images: [{ url: '/og-jorge-v3.png', width: 1200, height: 630, alt: meta.ogTitle }] },
     twitter: { card: 'summary_large_image', title: meta.ogTitle, description: meta.ogDescription, images: ['/og-jorge-v3.png'] },
     icons: { icon: [{ url: '/favicon.svg?v=5', type: 'image/svg+xml' }, { url: '/favicon-16x16.png?v=5', sizes: '16x16', type: 'image/png' }, { url: '/favicon-32x32.png?v=5', sizes: '32x32', type: 'image/png' }, { url: '/favicon-48x48.png?v=5', sizes: '48x48', type: 'image/png' }, { url: '/favicon-96x96.png?v=5', sizes: '96x96', type: 'image/png' }, { url: '/favicon-192x192.png?v=5', sizes: '192x192', type: 'image/png' }, { url: '/favicon-512x512.png?v=5', sizes: '512x512', type: 'image/png' }], shortcut: [{ url: '/favicon.ico?v=5' }], apple: [{ url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' }] },

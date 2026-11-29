@@ -3,7 +3,7 @@ import type { Locale } from '@/lib/i18n'
 export const editorial = {
   pt: {
     work: {
-      title: 'Selected Work',
+      title: 'Projetos selecionados',
       note: '01—04 / Sistemas, web e produto',
       description: 'Sistemas, produtos e sites publicados, da operação diária à presença digital.',
       context: 'Contexto',
