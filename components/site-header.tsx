@@ -24,7 +24,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const router = useRouter()
   const pathname = usePathname()
   const homePath = `/${locale}`
-  const navigation = copy.navigation.map(item => ({ label: item.label, href: `${homePath}#${item.hash}` }))
+  const portfolioPath = `/${locale}/portfolio`
+  const portfolioLabel = locale === 'pt' ? 'Portfólio' : 'Portfolio'
+  const hashNav = copy.navigation.map(item => ({ label: item.label, href: `${homePath}#${item.hash}` }))
+  const navigation = [
+    hashNav[0],
+    { label: portfolioLabel, href: portfolioPath },
+    ...hashNav.slice(1),
+  ]
   const suffix = locale === 'pt' ? '' : '-en'
   const commands: NavigationCommand[] = [...navigation, { label: copy.header.cvAts, href: `/jorge-tavares-cv-ats${suffix}.pdf`, isDownload: true }, { label: copy.header.cvVisual, href: `/jorge-tavares-cv-visual${suffix}.pdf`, isDownload: true }, { label: 'GitHub', href: site.contact.github }, { label: 'LinkedIn', href: site.contact.linkedin }].filter(item => item.label.toLocaleLowerCase(locale === 'pt' ? 'pt-BR' : 'en').includes(query.toLocaleLowerCase(locale === 'pt' ? 'pt-BR' : 'en')))
 
@@ -55,7 +62,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menu ? ' menu-open' : ''}`}>
       <div className="container header-inner">
         <Link href={homePath} onClick={handleLogoClick} className="wordmark" aria-label={copy.header.home}>jorge<span className="accent">.</span><span className="wordmark-surname">tavares</span><span className="wordmark-slash">/</span></Link>
-        <nav className="desktop-nav" aria-label={copy.header.primary}>{navigation.slice(1).map(item => <Link key={item.href} href={item.href} onClick={(event) => handleNavClick(event, item.href)}>{item.label}{item.label === 'Labs' && <span className="nav-dot" />}</Link>)}</nav>
+        <nav className="desktop-nav" aria-label={copy.header.primary}>{navigation.slice(1).map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} className={pathname === item.href ? 'is-active' : undefined} onClick={(event) => handleNavClick(event, item.href)}>{item.label}{item.label === 'Labs' && <span className="nav-dot" />}</Link>)}</nav>
         <div className="header-tools"><div className="language-switch" aria-label="Language"><Link href={localeHref('pt')} hrefLang="pt-BR" onClick={() => persistLocale('pt')} aria-current={locale === 'pt' ? 'page' : undefined}>PT</Link><span aria-hidden="true">|</span><Link href={localeHref('en')} hrefLang="en" onClick={() => persistLocale('en')} aria-current={locale === 'en' ? 'page' : undefined}>EN</Link></div><button ref={commandButton} className="command-trigger" onClick={() => { setOpen(true); setQuery(''); setSelected(0) }} aria-label={copy.header.commands} aria-haspopup="dialog"><Command size={13} aria-hidden="true" /><span>K</span></button><button ref={menuButton} className="menu-toggle" onClick={() => setMenu(current => !current)} aria-expanded={menu} aria-controls="mobile-nav" aria-label={menu ? copy.header.close : copy.header.open}>{menu ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}<span>{copy.header.menu}</span></button></div>
       </div>
       {menu && <nav ref={mobileNav} id="mobile-nav" className="mobile-nav" aria-label={copy.header.mobile}>{navigation.map(item => <Link key={item.href} href={item.href} onClick={(event) => handleNavClick(event, item.href)}>{item.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>)}<a href={site.contact.github} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)}>GitHub<ArrowUpRight size={15} aria-hidden="true" /></a><a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)}>LinkedIn<ArrowUpRight size={15} aria-hidden="true" /></a></nav>}

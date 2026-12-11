@@ -20,6 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         'x-default': `${site.url}/pt/labs`,
       },
     }
+    const portfolioAlternates = {
+      languages: {
+        'pt-BR': `${site.url}/pt/portfolio`,
+        en: `${site.url}/en/portfolio`,
+        'x-default': `${site.url}/pt/portfolio`,
+      },
+    }
     return [
       {
         url: `${site.url}/${locale}`,
@@ -27,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: 'monthly' as const,
         priority: 1,
         alternates: homeAlternates,
+      },
+      {
+        url: `${site.url}/${locale}/portfolio`,
+        lastModified: new Date('2026-12-11'),
+        changeFrequency: 'monthly' as const,
+        priority: 0.9,
+        alternates: portfolioAlternates,
       },
       {
         url: `${site.url}/${locale}/labs`,

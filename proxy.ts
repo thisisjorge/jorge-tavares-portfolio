@@ -21,7 +21,13 @@ export function proxy(request: NextRequest) {
   const hasLocale = pathname.split('/')[1]
   if (hasLocale && isLocale(hasLocale)) return NextResponse.next()
 
-  if (pathname === '/' || pathname === '/labs' || pathname.startsWith('/labs/')) {
+  if (
+    pathname === '/' ||
+    pathname === '/labs' ||
+    pathname.startsWith('/labs/') ||
+    pathname === '/portfolio' ||
+    pathname.startsWith('/portfolio/')
+  ) {
     const locale = preferredLocale(request)
     const url = request.nextUrl.clone()
     url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`
